@@ -1,0 +1,623 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\title{Higher Math HW4}
+\author{Anatolii Larkin}
+
+\begin{document}
+
+\maketitle
+
+\begin{enumerate}
+
+\item Perform the following computations with complex numbers.
+\begin{enumerate}
+    \item[a)] Compute \((1 + 2i)(2 - i)\) and write the result as \(a + bi\).
+
+    $(1+2i)(2-i) = 2 + 4i - 2i^2 -i = 4 + 3i$
+    \item[b)] Compute \(\frac{3 + i}{1 - i}\) and write the result as \(a + bi\).
+
+    $\frac{3+i}{1-i} = \frac{(3+i)(1+i)}{(1-i)(1+i)} = \frac{3+3i+i+i^2}{2} = \frac{2+4i}{2} = 1+2i$
+    
+    \item[c)] Solve \((1 + i)z = 3 - i\). Find the complex conjugate \(\overline{z}\) and modulus \(|z|\) of your solution.
+
+    $z = \frac{3-i}{1+i} = \frac{(3-i)(1-i)}{1-i^2} = \frac{2-4i}{2} = 1-2i$
+
+    $\overline{z} = 1+2i$
+
+    $|z| = \sqrt{\overline{z}z} = \sqrt{1-4i^2} = \sqrt{5}$
+\end{enumerate}
+
+\item Let
+\[
+x = \begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}, \quad
+y = \begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix}, \quad
+w = \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix} \in \mathbb{R}^3.
+\]
+\begin{enumerate}
+    \item[a)] Compute \(2x - y\).
+
+    $2x-y = 2*\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix} - \begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix} = \begin{pmatrix}
+        0 \\ 5 \\ -3 \end{pmatrix}
+    $
+    \item[b)] Compute the dot product \(x \cdot y\).
+
+    $x \cdot y = 2 - 2 - 1 = -1$
+    \item[c)] Compute \(\|x\|\).
+
+    $||x|| = \sqrt{x \cdot x} = \sqrt{1 + 4 + 1} = \sqrt{6}$
+    
+    \item[d)] Are \(x\) and \(w\) orthogonal? Justify your answer.
+
+    $x \cdot w = 1 + 0 - 1 = 0 \rightarrow $x and w are orthogonal
+\end{enumerate}
+
+
+
+
+
+\item Let
+\[
+A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \end{pmatrix}, \quad x = \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}.
+\]
+
+\begin{enumerate}
+    \item[a)] Compute \(Ax\).
+
+    $Ax = \begin{pmatrix} 2-2 \\ -1 +3 \end{pmatrix} = \begin{pmatrix} 0 \\ 2 \end{pmatrix}$
+    
+    \item[b)] State the dimensions of \(A\), \(x\) and \(Ax\).
+
+    dim(A) = 2 x 3
+
+    dim(x) = 3 x 1
+
+    dim(Ax) = 2 x 1
+    \item[c)] Let \(y = (1 \quad 2)\) be a row vector. Compute \(yA\).
+
+    $yA = \begin{pmatrix}
+        1 & 2 
+    \end{pmatrix} * \begin{pmatrix}
+        1 & 2 & 0 \\ 0 & 1 & 1
+    \end{pmatrix} = \begin{pmatrix}
+        1 & 4 & 2
+    \end{pmatrix}$
+    
+    \item[d)] Explain why \(Ay^T\) is not defined.
+
+    dim($A$) = 2 x 3
+    
+    dim($y^T$) = 2 x 1 
+
+    Since their inner dimensions do not match, $Ay^T$ is not defined
+    
+\end{enumerate}
+
+\item Let
+\[
+A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \end{pmatrix}, \quad B = \begin{pmatrix} 1 & 0 \\ 2 & 1 \\ 0 & 3 \end{pmatrix}.
+\]
+
+\begin{enumerate}
+    \item[a)] Compute \(AB\).
+
+    $AB = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \end{pmatrix} * \begin{pmatrix} 1 & 0 \\ 2 & 1 \\ 0 & 3 \end{pmatrix} = \begin{pmatrix}
+        5 & 2 \\ 2 & 4
+    \end{pmatrix} $
+
+    
+    \item[b)] Compute \(BA\).
+
+    $BA = \begin{pmatrix} 1 & 0 \\ 2 & 1 \\ 0 & 3 \end{pmatrix} * \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \end{pmatrix} = \begin{pmatrix}
+        1 & 2 & 0 \\ 2 & 5 & 1 \\ 0 & 3 & 3
+    \end{pmatrix} $
+
+    
+    
+    \item[c)] Compare the dimensions of the two products.
+
+    dim(AB) = 2 x 2
+    
+    dim(BA) = 3 x 3
+    
+    \item[d)] Explain why the order of the factors matters. In particular, can one meaningfully assert \(AB = BA\) for these rectangular matrices?
+
+    Order of factors matters because matrix multiplication is not commutative in general and multiplication can be defined for XY but not for YX $(X,Y \in R^2 )$. Therefore we cannot meaningfully assert AB = BA
+\end{enumerate}
+
+
+
+\item Consider the vectors in \(\mathbb{R}^2\):
+\[
+u = \begin{pmatrix} 1 \\ 2 \end{pmatrix}, \quad v = \begin{pmatrix} 2 \\ 4 \end{pmatrix}, \quad w = \begin{pmatrix} 0 \\ 1 \end{pmatrix}.
+\]
+\begin{enumerate}
+    \item[a)] Are \(u\) and \(v\) linearly independent? Explain.
+
+    Consider linear combination $x_1u + x_2v = 0.$ Therefore $(x_1, 2x_1) + (2x_1, 4x_2) = (0,0)$  Therefore $\begin{cases}
+    x_1 + 2x_2 = 0 \\
+    2x_1 + 4x_2 = 0
+    \end{cases}$ \rightarrow $x_1 + 2x_2 = 0$. $\exists x_1, x_2 | x_1 + 2x_2 = 0, x_1 \not = x_2 \not = 0$ i.e $x_1 =2, x_2 = -1$. Therefore u and v are linearly dependent
+        
+    
+    \item[b)] Are \(u\) and \(w\) linearly independent? Explain.
+
+    Consider linear combination $x_1u + x_2w = 0 \rightarrow (x_1, 2x_1) + (0, x_2) = (0,0) \rightarrow \begin{cases}
+        x_1 = 0 \\
+        2x_1 + x_2 = 0
+    \end{cases} \rightarrow$ holds iff $x_1 = 0 \land x_2 = 0 \rightarrow u,w$ are linearly independent
+
+    
+    \item[c)] Which of the pairs \((u, v)\) and \((u, w)\) is a basis of \(\mathbb{R}^2\)?
+
+    As per a) u,v are not linearly independent $\rightarrow$ cannot be basis. As per b) u,w are linearly independent $\rightarrow$ must be complete family to be basis of $\mathbb{R}^2$
+
+    Consider $(y,z) \in \mathbb{R}^2 \rightarrow (x_1, 2x_2) + (0, x_2) = (y,z) \rightarrow \begin{cases}
+        x_1 = y \\
+        2x_1 + x_2 = z
+    \end{cases} \rightarrow y = x_1; z = x_2 - 2y \rightarrow each (x,z) \in \mathbb{R}^2$ can be represented as linear combination of linearly independent vectors u,w $\rightarrow$ u,w are basis for $\mathbb{R}^2$
+    
+    \item[d)] Express \(b = \begin{pmatrix} 3 \\ 4 \end{pmatrix}\) as a linear combination of \(u\) and \(w\).
+
+    $b = 3u - 2w$
+    
+\end{enumerate}
+
+\item Consider the vectors in \(\mathbb{R}^3\):
+\[
+v_1 = \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}, \quad v_2 = \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}, \quad v_3 = \begin{pmatrix} 1 \\ 1 \\ 2 \end{pmatrix}.
+\]
+\begin{enumerate}
+    \item[a)] Show that \(v_1, v_2, v_3\) are linearly dependent.
+
+    Consider linear combination $v_1x_1 + v_2x_2 + v_3x_3 = 0 \rightarrow \begin{cases}
+        x_1 + x_3 = 0 \\
+        x_2 + x_3 = 0 \\
+        x_1 + x_2 + 2x_3 = 0
+    \end{cases} \rightarrow $ Holds if $x_1 = 1. x_2 = 1, x3 = -1 \rightarrow v_1,v_2,v_3$ are linearly dependent
+    
+    \item[b)] Explain why this family is not a basis of \(\mathbb{R}^3\).
+    
+    Family of vectors must be linearly independent and complete to form basis. Since $v_1,v_2,v_3$ are linearly dependent, they are not basis
+    
+    \item[c)] Replace \(v_3\) with \(v_4 = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}\). Show that \((v_1, v_2, v_4)\) is a basis of \(\mathbb{R}^3\).
+
+    Consider linear combination $v_1x_1 + v_2x_2 + v_4x_4 = 0 \rightarrow \begin{cases}
+        x_1 = 0 \\
+        x_2 = 0 \\
+        x_1 + x_2 + x_4 = 0 
+    \end{cases} \rightarrow$ Holds iff $x_1 = x_2 = x_4 = 0 \rightarrow (v_1,v_2,v_4)$ are linearly independent
+
+    Consider vector $(a,b,c) \in \mathbb{R}^3 \rightarrow v_1x_1 + v_2x_2 + v_4x_4 = (a,b,c) \rightarrow \begin{cases}
+        x_1 = a \\
+        x_2 = b \\
+        x_4 = c - a - b 
+    \end{cases} \rightarrow$ Solution exists for each vector $(a,b,c) \in \mathbb{R}^3 \rightarrow (v_1,v_2,v_4)$ are both complete and linearly independent, thus form a basis
+
+    
+    \item[d)] Find the coordinates of \(b = \begin{pmatrix} 2 \\ -1 \\ 4 \end{pmatrix}\) in this new basis.
+
+    $b = 2v_1 - v_2 + 3v_4 \rightarrow$ coordinates of b in new basis are $(2,-1,3)$
+    
+\end{enumerate}
+
+\item Consider the following family of vectors in \(\mathbb{R}^3\):
+\[
+v_1 = (1, 0, 0), \quad v_2 = (0, 1, 0), \quad v_3 = (1, 1, 0), \quad v_4 = (0, 0, 1).
+\]
+\begin{enumerate}
+    \item[a)] Is this family complete in \(\mathbb{R}^3\)? Explain.
+
+    Consider linear combination $x_1v_1 + x_2v_2 + x_3v_3 + x_4v_4 = (a,b,c) \rightarrow \begin{cases}
+        x_1 + x_3 = a \\
+        x_2 + x_3 = b \\
+        x_4 = c
+    \end{cases} \rightarrow$ Each vector $(a,b,c)$ can be represented as linear combination of $(v_1,v_2,v_3,v_4) \rightarrow$ family is complete
+    \item[b)] Is it linearly independent? Explain.
+    Consider linear combination $x_1v_1 + x_2v_2 + x_3v_3 + x_4v_4 = 0 \rightarrow \begin{cases}
+        x_1 + x_3 = 0 \\
+        x_2 + x_3 = 0 \\
+        x_4 = 0
+    \end{cases} \rightarrow$ holds for $x_1 = x_2 = -1, x_3 = 1, x_4 = 0 \rightarrow$ Family is not linearly independent
+    
+    \item[c)] Select three vectors from the family that form a basis.
+    Consider vectors $v_1 = (1,0,0), v_2 = (0,1,0), v_4 = (0,0,1)$ and linear combination $x_1v_1 + x_2v_2 + v_4x_4 = (a,b,c) \rightarrow x_1 = a, x_2 = b, x_4 = c \rightarrow$ every vector (a,b,c) can be represented as linear combination of vectors $(v_1,v_2,v_4) \rightarrow$ the family is complete.
+
+    Consider vector (0,0,0). Then $x_1 = a, x_2 = b, x_4 = c$. These hold iff $x_1 = x_2 = x_4 = 0 \rightarrow$ vectors $(v_1,v_2,v_4)$ are linearly independent
+
+    Since $(v_1,v_2,v_4)$ are linearly independent and complete, they form a basis in $\mathbb{R}^3$
+    
+    \item[d)] Explain how a family can be complete but linearly dependent.
+
+    In $\mathbb{R}^{m}$, a family $(v_1, \dots, v_n)$ with $n > m$ can be complete if it contains at least $m$ linearly independent vectors, allowing every vector $(a_1, \dots, a_m) \in \mathbb{R}^m$ to be written as a linear combination $x_1v_1 + \dots + x_nv_n = (a_1, \dots, a_m)$. However, because there are more vectors than the dimension of the space ($n > m$), the extra vectors can be expressed as combinations of the others, resulting in non-zero solutions to $x_1v_1 + \dots + x_nv_n = 0$ (linear dependence).
+    
+\end{enumerate}
+
+
+
+%matrices
+
+
+\item Solve the following square \textit{inhomogeneous} system using Gaussian elimination:
+\[
+\begin{cases}
+x + y + z = 4, \\
+2x - y + z = 1, \\
+x + 2y - z = 4.
+\end{cases}
+\]
+
+\
+
+\[
+\left[\begin{array}{ccc|c}
+1 & 1 & 1 & 4\\
+2 & -1 & 1 & 1\\
+1 & 2 & -1 & 4
+\end{array}\right]
+\xrightarrow{R_3-R_1}
+\left[\begin{array}{ccc|c}
+1 & 1 & 1 & 4\\
+2 & -1 & 1 & 1\\
+0 & 1 & -2 & 0
+\end{array}\right]
+\xrightarrow{R_2-R_1}
+\left[\begin{array}{ccc|c}
+1 & 1 & 1 & 4\\
+1 & -2 & 0 & -3\\
+0 & 1 & -2 & 0
+\end{array}\right]
+\]
+
+\[
+\xrightarrow{R_1-R_3}
+\left[\begin{array}{ccc|c}
+1 & 0 & 3 & 4\\
+1 & -2 & 0 & -3\\
+0 & 1 & -2 & 0
+\end{array}\right]
+\xrightarrow{R_2-R_1}
+\left[\begin{array}{ccc|c}
+1 & 0 & 3 & 4\\
+0 & -2 & -3 & -7\\
+0 & 1 & -2 & 0
+\end{array}\right]
+\xrightarrow{2R_3}
+\left[\begin{array}{ccc|c}
+1 & 0 & 3 & 4\\
+0 & -2 & -3 & -7\\
+0 & 2 & -4 & 0
+\end{array}\right]
+\]
+
+\[
+\xrightarrow{R_2+R_3}
+\left[\begin{array}{ccc|c}
+1 & 0 & 3 & 4\\
+0 & 0 & -7 & -7\\
+0 & 2 & -4 & 0
+\end{array}\right]
+\xrightarrow{-\frac{1}{7}R_2}
+\left[\begin{array}{ccc|c}
+1 & 0 & 3 & 4\\
+0 & 0 & 1 & 1\\
+0 & 2 & -4 & 0
+\end{array}\right]
+\xrightarrow{R_1-3R_2}
+\left[\begin{array}{ccc|c}
+1 & 0 & 0 & 1\\
+0 & 0 & 1 & 1\\
+0 & 2 & -4 & 0
+\end{array}\right]
+\]
+
+\[
+\xrightarrow{R_3+4R_2}
+\left[\begin{array}{ccc|c}
+1 & 0 & 0 & 1\\
+0 & 0 & 1 & 1\\
+0 & 2 & 0 & 4
+\end{array}\right]
+\xrightarrow{\frac{1}{2}R_3}
+\left[\begin{array}{ccc|c}
+1 & 0 & 0 & 1\\
+0 & 0 & 1 & 1\\
+0 & 1 & 0 & 2
+\end{array}\right]
+\xrightarrow{R_2\leftrightarrow R_3}
+\left[\begin{array}{ccc|c}
+1 & 0 & 0 & 1\\
+0 & 1 & 0 & 2\\
+0 & 0 & 1 & 1
+\end{array}\right]
+\]
+
+Hence
+\[
+x=1,\qquad y=2,\qquad z=1.
+\]
+
+Check:
+\[
+\begin{cases}
+x+y+z=1+2+1=4,\\
+2x-y+z=2-2+1=1,\\
+x+2y-z=1+4-1=4.
+\end{cases}
+\]
+
+
+Display the main row operations and verify your solution by substitution.
+
+\item Solve the following square \textit{homogeneous} system:
+\[
+\begin{cases}
+x + y + z = 0, \\
+2x + 2y + 2z = 0, \\
+x - y + z = 0.
+\end{cases}
+\]
+\begin{enumerate}
+    \item[a)] Construct the augmented matrix.
+    \item[b)] Apply Gaussian elimination.
+    \item[c)] Express all solutions using a free parameter.
+    \item[d)] Does this system have nonzero solutions? Explain.
+\end{enumerate}
+
+
+\left[\begin{array}{ccc|c}
+1 & 1 & 1 & 0\\
+2 & 2 & 2 & 0\\
+1 & -1 & 1 & 0
+\end{array}\right] \rightarrow
+\left[\begin{array}{ccc|c}
+1 & 1 & 1 & 0\\
+0 & 0 & 0 & 0\\
+1 & -1 & 1 & 0
+\end{array}\right] \rightarrow
+\left[\begin{array}{ccc|c}
+0 & 1 & 0 & 0\\
+0 & 0 & 0 & 0\\
+1 & 0 & 1 & 0
+\end{array}\right] \rightarrow $ y = 0, x+z = 0 \rightarrow (x,y,z) = t(-1,0,1), t \in \mathbb{R}$
+
+Yes, system have unique nonzero solutions for each t i.e $t = 1, x = -1, y = 0, z = 1 \rightarrow \begin{cases}
+    1 + 0 - 1 = 0 \\
+    2 + 0 - 2 = 0 \\
+    -1 - 0 + 1 = 0
+\end{cases}$
+
+
+
+\item Consider the rectangular system
+\[
+\begin{cases}
+x + y + z = b_1, \\
+2x + y + 3z = b_2.
+\end{cases}
+\]
+\begin{enumerate}
+\left[\begin{array}{ccc|c}
+1 & 1 & 1 & b_1\\
+2 & 1 & 3 & b_2
+\end{array}\right] \rightarrow
+\left[\begin{array}{ccc|c}
+1 & 1 & 1 & b_1\\
+1 & 0 & 2 & b_2-b_1
+\end{array}\right] \rightarrow
+\left[\begin{array}{ccc|c}
+0 & 1 & -1 & 2b_1-b_2\\
+1 & 0 & 2 & b_2-b_1
+\end{array}\right] \rightarrow \begin{cases}
+    y-z = 2b_1 - b_2\\
+    x+2z = b_2 - b_1
+\end{cases}
+
+
+    \item[a)] Solve the homogeneous case \(b_1 = b_2 = 0\).
+
+    \begin{cases}
+        y-z = 0 \\
+        x + 2z = 0
+    \end{cases} \rightarrow \begin{cases}
+        y = z \\
+        x = -2z
+    \end{cases} \rightarrow $(x,y,z) = t(-2,1,1), t \in \mathbb{R}$
+    \item[b)] Solve the inhomogeneous case \(b_1 = 3\), \(b_2 = 5\).
+    \begin{cases}
+        y-z = 1 \\
+        x + 2z = 2
+    \end{cases} \rightarrow \begin{cases}
+        y = 1 + z
+        x = 2 + 2z
+    \end{cases} \rightarrow $(x,y,z) = t(2,1,1) + (2,1,0), t \in \mathbb{R}$
+    
+    \item[c)] Explain why neither system has a unique solution.
+
+    Neither system have unique solution as each system have valid solution for each $t \in \mathbb{R}$ (see a,b)
+    
+    \item[d)] Express each solution set using a free parameter.
+
+    See a,b
+    
+\end{enumerate}
+
+\item Consider the rectangular system
+\[
+\begin{cases}
+x + y = 2, \\
+2x - y = 1, \\
+3x = 4.
+\end{cases}
+\]
+\begin{enumerate}
+    \item[a)] Construct the augmented matrix.
+    \[
+    \left[\begin{array}{cc|c}
+    1 & 1 & 2 \\
+    2 & -1 & 1 \\
+    3 & 0 & 4
+    \end{array}\right]
+    \]
+
+    \item[b)] Apply Gaussian elimination.
+    \[
+    \left[\begin{array}{cc|c}
+    1 & 1 & 2 \\
+    2 & -1 & 1 \\
+    3 & 0 & 4
+    \end{array}\right] \rightarrow
+    \left[\begin{array}{cc|c}
+    1 & 1 & 2 \\
+    0 & -3 & -3 \\
+    0 & -3 & -2
+    \end{array}\right] \rightarrow
+    \left[\begin{array}{cc|c}
+    1 & 1 & 2 \\
+    0 & 1 & 1 \\
+    0 & 0 & 1
+    \end{array}\right]
+    \]
+    
+    \item[c)] Is the system consistent? Explain.
+
+    The system is inconsistent because Gaussian elimination results in the row $(0,0 \mid 1) \rightarrow$ equation $0x + 0y = 1$, which has no solutions.
+
+    \item[d)] Identify the row that reveals the inconsistency, if any.
+
+    The third row $(0, 0 \mid 1)$ of the reduced matrix reveals the inconsistency (corresponding to the third equation $3x = 4$). Consider removing the equation $2x - y = 1$ from the system:
+
+    $\left[\begin{array}{cc|c}
+    1 & 1 & 2 \\
+    3 & 0 & 4
+    \end{array}\right] \rightarrow
+    \left[\begin{array}{cc|c}
+    1 & 1 & 2 \\
+    1 & 0 & \frac{4}{3}
+    \end{array}\right] \rightarrow
+    \left[\begin{array}{cc|c}
+    0 & 1 & \frac{2}{3} \\
+    1 & 0 & \frac{4}{3}
+    \end{array}\right] \rightarrow$ system is consistent; $(x,y) = \left(\frac{4}{3}, \frac{2}{3}\right)$.
+    
+\end{enumerate}
+
+\item Compute the determinants of the following matrices using \textbf{Gaussian elimination}.
+Show the row operations and account for their effects on the determinant.
+
+\begin{enumerate}
+    \item[a)] \(A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 5 & 3 \\ 1 & 1 & 2 \end{pmatrix}\).
+
+    $det(A) =  \left|\begin{array}{ccc}
+    1 & 2 & 1 \\
+    2 & 5 & 3 \\
+    1 & 1 & 2
+    \end{array}\right| \xrightarrow{R_2-2R_1}
+    \left|\begin{array}{ccc}
+    1 & 2 & 1 \\
+    0 & 1 & 1 \\
+    1 & 1 & 2
+    \end{array}\right| \xrightarrow{R_1-R_3}
+    \left|\begin{array}{ccc}
+    0 & 1 & -1 \\
+    0 & 1 & 1 \\
+    1 & 1 & 2
+    \end{array}\right| \xrightarrow{R_1-R_2}
+    \left|\begin{array}{ccc}
+    0 & 0 & -2 \\
+    0 & 1 & 1 \\
+    1 & 1 & 2
+    \end{array}\right| \xrightarrow{R_3 \iff R_1}
+    -\left|\begin{array}{ccc}
+    1 & 1 & 2 \\
+    0 & 1 & 1 \\
+    0 & 0 & -2
+    \end{array}\right| = -1 * 1 * 1 * -2 = 2
+    $
+
+    
+    \item[b)] \(B = \begin{pmatrix} 0 & 1 & 2 \\ 2 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}\).
+
+    $ det(B) = \left|\begin{array}{ccc}
+    0 & 1 & 2 \\
+    2 & 1 & 0 \\
+    1 & 0 & 1
+    \end{array}\right| \xrightarrow{R_1+R_2}
+    \left|\begin{array}{ccc}
+    2 & 2 & 2 \\
+    2 & 1 & 0 \\
+    1 & 0 & 1
+    \end{array}\right| \xrightarrow{R_1-2R_3}
+    \left|\begin{array}{ccc}
+    0 & 2 & 0 \\
+    2 & 1 & 0 \\
+    1 & 0 & 1
+    \end{array}\right| \xrightarrow{R_1 = 2(R_1/2)}
+    2\left|\begin{array}{ccc}
+    0 & 1 & 0 \\
+    2 & 1 & 0 \\
+    1 & 0 & 1
+    \end{array}\right| \xrightarrow{R_2 - R_1}
+    2\left|\begin{array}{ccc}
+    0 & 1 & 0 \\
+    2 & 0 & 0 \\
+    1 & 0 & 1
+    \end{array}\right| \xrightarrow{R_2 = 2(R_2/2)}
+    4\left|\begin{array}{ccc}
+    0 & 1 & 0 \\
+    1 & 0 & 0 \\
+    1 & 0 & 1
+    \end{array}\right| \xrightarrow{R_3 - R_2}
+    4\left|\begin{array}{ccc}
+    0 & 1 & 0 \\
+    1 & 0 & 0 \\
+    0 & 0 & 1
+    \end{array}\right| \xrightarrow{R_2 \iff R_1}
+    -4\left|\begin{array}{ccc}
+    1 & 0 & 0 \\
+    0 & 1 & 0 \\
+    0 & 0 & 1
+    \end{array}\right| = -4
+
+    $
+    \item[c)] \(C = \begin{pmatrix} 1 & 2 & 1 \\ 0 & 1 & 1 \\ 1 & 3 & 2 \end{pmatrix}\).
+
+    $ det(C) = \left|\begin{array}{ccc}
+    1 & 2 & 1 \\
+    0 & 1 & 1 \\
+    1 & 3 & 2
+    \end{array}\right| \xrightarrow{R_1-2R_2}
+    \left|\begin{array}{ccc}
+    1 & 0 & -1 \\
+    0 & 1 & 1 \\
+    1 & 3 & 2
+    \end{array}\right| \xrightarrow{R_3-2R_2}
+    \left|\begin{array}{ccc}
+    1 & 0 & -1 \\
+    0 & 1 & 1 \\
+    1 & 1 & 0
+    \end{array}\right| \xrightarrow{R_1+R_2}
+    \left|\begin{array}{ccc}
+    1 & 1 & 0 \\
+    0 & 1 & 1 \\
+    1 & 1 & 0
+    \end{array}\right| \xrightarrow{R_1-R_3}
+    \left|\begin{array}{ccc}
+    0 & 0 & 0 \\
+    0 & 1 & 1 \\
+    1 & 1 & 0
+    \end{array}\right| = 0
+    
+
+    
+    \item[d)] Which of these matrices have linearly independent rows? Explain how the determinants answer the question.
+
+    
+    Matrix has linearly independent rows $\iff$ its determinant is non-zero. Thus, matrices A and B have linearly independent rows
+    
+\end{enumerate}
+
+
+
+\end{enumerate}
+\end{document}
