@@ -1,0 +1,124 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\title{Discrete Math HW8}
+\author{Anatolii Larkin}
+
+\begin{document}
+
+\maketitle
+
+
+\begin{enumerate}
+    \item Arrange the following asymptotic functions in order of non-decreasing asymptotic growth:
+    \begin{itemize}
+        \item \(f(n) = n \cdot \log^2 n\)
+        \item \(f(n) = \frac{n^2}{\log n}\)
+        \item \(f(n) = 4135^n \cdot n\)
+        \item \(f(n) = 2^{n^2}\)
+        \item \(f(n) = \sqrt{n}\)
+        \item \(f(n) = 1000000\)
+
+    $f(n) = 1000000  \rightarrow \sqrt{n} \rightarrow nlog^2n \rightarrow \frac{n^2}{logn} \rightarrow 4135^n * n \rightarrow 2^{n^2}$
+        
+    \end{itemize}
+    
+    \item Suppose you have three algorithms: one makes \(0.01 \cdot n^3\) operations on input of size \(n\), another makes \(n^2 + 10\) operations, and the third one makes \(1000 \cdot n + 10^6\) operations. What is the range of n when the first algorithm performs the best? What about the second one? The third one?
+
+    Assume $n \geq 0, n \in \mathbf{N} $
+
+    First performs the best:
+
+    $\begin{cases}
+        0.01n^3 < n^2 + 10 \\
+        0.01n^3 < 1000n + 10^6
+    \end{cases} \rightarrow 
+    \begin{cases}
+        0.01n^3 - n^2 - 10 < 0 \\
+        0.01n^3 - 1000n - 10^6 < 0
+    \end{cases} \rightarrow \begin{cases}
+        n < 100.1
+        n < 535.5
+    \end{cases} \rightarrow n \in [0; 100]$ 
+
+
+    Second performs the best:
+
+    $\begin{cases}
+        n^2 + 10 < 0.01n^3 \\
+        n^2 + 10 < 1000n + 10^6
+    \end{cases} \rightarrow \begin{cases}
+        n > 100.1 \\
+        n < 1618.03
+    \end{cases} \rightarrow n \in [101; 1618]$
+
+    Third performs the best:
+
+    $\begin{cases}
+        1000n + 10^6 < 0.01n^3 \\
+        1000n + 10^6 < n^2 + 10
+    \end{cases} \rightarrow \begin{cases}
+        n > 535.5 \\
+        n > 1618.03
+    \end{cases} \rightarrow n \in [1619; +\infty)$
+
+    
+    \item Prove using the definition of \(\mathcal{O}\), that \(\sum_{i=0}^{n+3} 2^i = \mathcal{O}(2^n)\).
+
+    Consider $f(n) = \sum_{i=0}^{n+3} 2i$ and $g(n) = 2^n$
+
+    Since $\sum_{i=0}^{k} = \frac{r^{k+1}-1}{r-1}$; $f(n) = 2^{n+4}-1 = 16 * 2^n -1$
+
+    f(n) = O(g(n)) \iff $\exists N > 0, c > 0, \forall n > N, f(n) \leq cg(n)$
+
+    Consider c = 16 and N = 0. Thus, $\forall n > N$ the following inequality holds:
+    $f(n) \leq cg(n)$ \rightarrow $2^n * 16 - 1 \leq 2^n * c \rightarrow 2^n * 16 - 1 \leq 2^n * 16$
+
+    Therefore, \sum_{i=0}^{n+3} 2i = O(2^n)$
+    \item Prove that \(\log(n!) = \Theta(n \cdot \log n)\).
+
+
+    let $f(n) = log(n!); g(n) = nlogn$
+
+    $f(n) = O(g(n)) \iff \exists N > 0, c > 0: \forall n > N, f(n) \leq cg(n)$
+
+    Consider $N = 1, c = 1$. Therefore $(1*2*3....n) \leq (n*n*n....n) \rightarrow n! \leq n^n \rightarrow log(n!) \leq log(n^n) \rightarrow log(n!) \leq clog(n^n) \rightarrow \forall n > N, c = 1 f(n) \leq cg(n) \rightarrow log(n!) = O(nlogn)$
+
+
+    $f(n) = \Omega(g(n)) \iff \exists N > 0, C > 0 | \forall n > N cg(n) \leq f(n)$
+
+    $log(n!) = log (1 * 2 * 3... n) = log 1 + log 2 ... + log n = \sum_{k=1}^n \log k = \sum_{k=1}^{\lfloor\frac{n}{2}\rfloor} \log k ++ \sum_{k=\lceil\frac{n}{2}\rceil}^n \log k \geq \frac{n}{2} \log \frac{n}{2}$
+
+    Therefore, $\log n! \geq \frac{n}{2} (log n - log 2)$
+    $\forall n \geq 4, c = \frac{1}{4}: \log(n!) \geq \frac{n}{2}(\frac{1}{2} \log n) = \frac{1}{4} n \log n \rightarrow log(n!) = \Omega (nlogn)$
+
+    Since $\log(n!) = O(n \log n) \land \log(n!) = \Omega(n \log n); \log n! = \Theta(n \log n)$. Proven
+    
+    \item Solve the following recurrences using Master theorem (where possible):
+    \begin{itemize}
+        \item \(T(n) = 3T(\frac{n}{3}) + \mathcal{O}(n^2)\)
+
+        $a = 3, b = 3, c = 2$
+
+        $\log_{b}a = 1$
+
+        $c > \log_{b}a \rightarrow T(n) = O(n^2)$
+        
+        \item \(T(n) = 0.5T(\frac{n}{2}) + \mathcal{O}(n)\)
+
+        $a = 0.5 \rightarrow$ Master theorem cannot be applied
+        
+        \item \(T(n) = 8T(\frac{n}{2}) + \mathcal{O}(10n^3)\)
+        $a = 8, b = 2, c = 3; \log_{b}a = 3; c = \log_{b}a \rightarrow T(n) = O(n^3 \log n)$
+        
+        \item \(T(n) = 5T(\frac{n}{3}) + \mathcal{O}(n)\)
+
+        $a = 5, b = 3, c = 1; \log_{b}a \approx 1.47; c < \log_{b}a \rightarrow T(n) = O(n^{\log_{3}5})$
+        
+        \item \(T(n) = \frac{n}{2}T(\frac{n}{2}) + \mathcal{O}(n^2)\)
+
+        $a = f(n) \rightarrow$ Master theorem cannot be applied
+        
+    \end{itemize}
+\end{enumerate}
+\end{document}
