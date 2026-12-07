@@ -1,41 +1,38 @@
-import marimo
+import sys
 
-__generated_with = "0.26.0"
-app = marimo.App(width="medium")
+def solve():
+    data = sys.stdin.read().strip().split('\n')
 
+    a,b,m = float(data[0]), float(data[1]), data[2:]
+    m_formatted = []
 
-@app.cell
-def _():
-    import sys,os
+    for row in m:
+        row_i = []
+        row = list(map(float, row.split()))
+        for i in row:
 
-    def solve():
+            if i < a:
+                row_i.append(round(a,3))
 
-        inp = sys.stdin.read()
-        inp = inp.split('\n')
-        a,b,m = round(float(inp[0]),3),round(float(inp[1]),3), inp[2:]
-        m_new = []
-        for row in m:
-            row = list(map(float, row.split()))
+            elif i > b:
+                row_i.append(round(b,3))
 
-            for j in range(len(row)):
-                if row[j] < a:
-                    row[j] = a
-                elif row[j] > b:
-                    row[j] = b
-                else:
-                    row[j] = round(row[j],3)
+            else:
+                row_i.append(round(i,3))
+
+        m_formatted.append(row_i)
 
 
-            m_new.append(row)
+    
 
 
-        for i in m_new:
-            print(*(f"{x:6}" for x in i))
+    for i in m_formatted:
+        print(" ".join(f"{x:>6.3f}" for x in i))
+
+    
 
 
-    if __name__ == '__main__':
-        solve()
 
 
 if __name__ == "__main__":
-    app.run()
+    solve()
