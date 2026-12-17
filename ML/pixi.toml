@@ -1,0 +1,72 @@
+[workspace]
+name = "ml-ds-default"
+version = "0.1.0"
+description = "A robust, cross-platform Machine Learning and Data Science environment."
+authors = ["Your Name <your.email@example.com>"]
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+conda-pypi-map = false
+
+[dependencies]
+# --- Core Python ---
+python = ">=3.11,<3.13"
+
+# --- Data Manipulation & I/O ---
+pandas = "*"
+numpy = ">=1.26"
+polars = "*"
+pyarrow = "*"
+fastparquet = "*"
+
+# --- Visualization ---
+matplotlib = "*"
+seaborn = "*"
+plotly = "*"
+
+# --- Machine Learning & Statistics ---
+scikit-learn = "*"
+scipy = "*"
+statsmodels = "*"
+xgboost = "*"
+lightgbm = "*"
+optuna = "*"
+
+# --- Deep Learning (CPU/Metal Base) ---
+pytorch = "*"
+torchvision = "*"
+
+# --- Jupyter & Interactive ---
+jupyterlab = "*"
+ipykernel = "*"
+ipywidgets = "*"
+
+# --- Utilities ---
+tqdm = "*"
+pydantic = ">=2.0"
+requests = "*"
+python-dotenv = "*"
+
+# --- Development & Quality ---
+ruff = "*"
+pytest = "*"
+mypy = "*"
+
+# --- Tasks ---
+[tasks]
+jupyter = "jupyter lab"
+test = "pytest"
+lint = "ruff check ."
+format = "ruff format ."
+typecheck = "mypy ."
+
+# ==========================================
+# Optional: GPU Feature (Linux / Windows)
+# ==========================================
+[feature.gpu.pypi-dependencies]
+# Uses PyTorch's official CUDA 12.4 wheels
+torch = { version = "*", index = "https://download.pytorch.org/whl/cu124" }
+torchvision = { version = "*", index = "https://download.pytorch.org/whl/cu124" }
+
+[environments]
+default = { solve-group = "default" }
+gpu = { features = ["gpu"], solve-group = "gpu" }
